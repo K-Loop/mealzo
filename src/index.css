@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #101211;
+  --color-charcoal: #171A18;
+  --color-emerald-deep: #092B24;
+  --color-gold: #C8A45D;
+  --color-champagne: #E8D6AB;
+  --color-ivory: #F6F1E8;
+  --color-flame: #E87525;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #101211;
+    color: #F6F1E8;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: #101211;
+    color: #F6F1E8;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #101211;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 164, 93, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 164, 93, 0.65);
+}
+
+/* Metallic gold text shimmer */
+.text-gold-gradient {
+  background: linear-gradient(120deg, #C8A45D 0%, #E8D6AB 45%, #C8A45D 75%, #9B7936 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle luxury grain overlay (GPU friendly) */
+.mealzo-grain {
+  background-image: radial-gradient(rgba(232, 214, 171, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Hide system cursor only on desktop devices with fine pointer when custom cursor is active */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none !important;
+  }
+}
+
+/* Respect calm-motion preference softly without stripping core layout transitions */
+@media (prefers-reduced-motion: reduce) {
+  .mealzo-ambient-spin {
+    animation: none !important;
+  }
+}
