@@ -2,6 +2,16 @@ import logoTransparent from '../assets/logo/mealzo-logo-transparent.png';
 import emblemTransparent from '../assets/logo/mealzo-emblem-transparent.png';
 import officialFullBadge from '../assets/logo/mealzo-official-full.webp';
 
+import layerRing from '../assets/logo/layers/layer-ring.png';
+import layerFork from '../assets/logo/layers/layer-fork.png';
+import layerSpoon from '../assets/logo/layers/layer-spoon.png';
+import layerM from '../assets/logo/layers/layer-m.png';
+import layerHat from '../assets/logo/layers/layer-hat.png';
+import layerLeaf from '../assets/logo/layers/layer-leaf.png';
+import layerFlame from '../assets/logo/layers/layer-flame.png';
+import layerMealzo from '../assets/logo/layers/layer-mealzo.png';
+import layerSubtext from '../assets/logo/layers/layer-subtext.png';
+
 import heroDesktop from '../assets/images/hero-buffet.webp';
 import heroMobile from '../assets/images/hero-mobile.webp';
 import aboutOperation from '../assets/images/about-operation.webp';
@@ -31,6 +41,17 @@ export const BRAND_ASSETS = {
   logoTransparent,
   emblemTransparent,
   officialFullBadge,
+  logoLayers: {
+    ring: layerRing,
+    fork: layerFork,
+    spoon: layerSpoon,
+    m: layerM,
+    hat: layerHat,
+    leaf: layerLeaf,
+    flame: layerFlame,
+    mealzo: layerMealzo,
+    subtext: layerSubtext,
+  },
   heroDesktop,
   heroMobile,
   aboutOperation,

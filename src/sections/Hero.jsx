@@ -50,16 +50,16 @@ export default function Hero({ ready = true, onPartnerCta }) {
         tl.fromTo(
           beamRef.current,
           { xPercent: -120, opacity: 0 },
-          { xPercent: 140, opacity: 0.75, duration: 1.6, ease: 'power2.inOut' },
-          0.05
+          { xPercent: 140, opacity: 0.75, duration: 1.4, ease: 'power2.inOut' },
+          0
         );
       }
       if (logoWrapRef.current) {
         tl.fromTo(
           logoWrapRef.current,
-          { scale: 1.08, opacity: 0, y: 16 },
-          { scale: 1, opacity: 1, y: 0, duration: 1.0 },
-          0.12
+          { scale: 1.03, opacity: 0.85 },
+          { scale: 1, opacity: 1, duration: 0.65 },
+          0
         );
       }
     }, sectionRef);
@@ -97,7 +97,8 @@ export default function Hero({ ready = true, onPartnerCta }) {
           preload="auto"
           className="w-full h-full object-cover object-center scale-[1.02] brightness-115 contrast-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#101211]/52 via-[#101211]/10 to-[#101211]/74" />
+        {/* Seamless full-width vertical contrast band on mobile (no circular shadow edge) */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#101211]/45 via-[#101211]/58 md:via-[#101211]/12 to-[#101211]/78" />
       </div>
 
       {/* Traveling golden light sweep */}
@@ -109,10 +110,6 @@ export default function Hero({ ready = true, onPartnerCta }) {
 
       {/* Main Hero UI Content (Preserved Intact) */}
       <div className="relative z-10 max-w-[1320px] mx-auto w-full px-5 sm:px-8 lg:px-12 my-auto flex flex-col items-center text-center">
-        <div
-          className="absolute inset-x-4 top-1/2 -translate-y-1/2 h-[380px] max-w-2xl mx-auto rounded-full bg-[radial-gradient(ellipse_at_center,rgba(16,18,17,0.42)_0%,rgba(16,18,17,0.16)_52%,transparent_76%)] pointer-events-none -z-10"
-          aria-hidden="true"
-        />
 
         {/* Official Mealzo 3D Logo Reveal */}
         <div
@@ -132,9 +129,9 @@ export default function Hero({ ready = true, onPartnerCta }) {
 
         {/* Eyebrow Pill */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={ready ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.65, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
           className="inline-flex items-center gap-3 px-5 py-1.5 rounded-full border border-[#C8A45D]/40 bg-[#101211]/75 backdrop-blur-sm mb-6"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#C8A45D]" aria-hidden="true" />
@@ -147,18 +144,18 @@ export default function Hero({ ready = true, onPartnerCta }) {
         {/* Staggered Editorial Headline */}
         <h1 className="font-serif font-medium tracking-[-0.02em] leading-[0.98] text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] max-w-4xl">
           <motion.span
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.75, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="block text-[#F6F1E8] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]"
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="block text-[#F6F1E8] [filter:drop-shadow(0_3px_16px_rgba(0,0,0,0.92))]"
           >
             GOOD FOOD.
           </motion.span>
           <motion.span
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.56, ease: [0.22, 1, 0.36, 1] }}
-            className="block text-gold-gradient italic font-semibold mt-1 drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]"
+            transition={{ duration: 0.58, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="block text-[#F3DFB2] md:text-gold-gradient italic font-semibold mt-1 [filter:drop-shadow(0_3px_18px_rgba(0,0,0,0.95))]"
           >
             CONNECTED BETTER.
           </motion.span>
@@ -166,10 +163,10 @@ export default function Hero({ ready = true, onPartnerCta }) {
 
         {/* Supporting Description */}
         <motion.p
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={ready ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.75, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 text-sm sm:text-lg text-[#F6F1E8]/88 max-w-2xl leading-relaxed font-light"
+          transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-5 sm:mt-6 text-sm sm:text-lg text-[#F6F1E8] md:text-[#F6F1E8]/90 max-w-2xl leading-relaxed font-normal md:font-light [text-shadow:0_2px_14px_rgba(0,0,0,0.95)]"
         >
           A smarter food and beverage aggregation network connecting workplaces,
           events and institutions with exceptional food experiences.
@@ -177,9 +174,9 @@ export default function Hero({ ready = true, onPartnerCta }) {
 
         {/* Primary & Secondary CTAs */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={ready ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.75, delay: 0.84, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.55, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
           className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
         >
           <PrimaryButton

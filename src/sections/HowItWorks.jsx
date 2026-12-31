@@ -22,17 +22,18 @@ export default function HowItWorks() {
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
   const [activeStep, setActiveStep] = useState(0);
-  const isDesktop = useMediaQuery('(min-width: 1024px)');
+  const isMobile = useMediaQuery('(max-width: 767px)');
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!isDesktop || reducedMotion) return undefined;
+    if (reducedMotion) return undefined;
     const section = sectionRef.current;
     const track = trackRef.current;
     if (!section || !track) return undefined;
 
     const ctx = gsap.context(() => {
-      const getMaxScroll = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+      const getMaxScroll = () =>
+        Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
 
       gsap.to(track, {
         x: () => -getMaxScroll(),
@@ -40,9 +41,12 @@ export default function HowItWorks() {
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: () => `+=${Math.max(900, getMaxScroll() + 500)}`,
+          end: () =>
+            isMobile
+              ? `+=${Math.max(950, getMaxScroll() * 0.95)}`
+              : `+=${Math.max(900, getMaxScroll() + 450)}`,
           pin: true,
-          scrub: 0.7,
+          scrub: 0.65,
           invalidateOnRefresh: true,
           refreshPriority: 1,
           onUpdate: (self) => {
@@ -56,8 +60,13 @@ export default function HowItWorks() {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
-  }, [isDesktop, reducedMotion]);
+    const refreshId = setTimeout(() => ScrollTrigger.refresh(), 250);
+
+    return () => {
+      clearTimeout(refreshId);
+      ctx.revert();
+    };
+  }, [isMobile, reducedMotion]);
 
   return (
     <section
@@ -70,14 +79,8 @@ export default function HowItWorks() {
         aria-hidden="true"
       />
 
-      <div
-        className={`relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 ${
-          isDesktop && !reducedMotion
-            ? 'min-h-[100svh] flex flex-col justify-center py-20'
-            : 'py-24 sm:py-28'
-        }`}
-      >
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10 sm:mb-12">
+      <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 min-h-[100svh] flex flex-col justify-center pt-20 pb-8 sm:py-20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 mb-6 sm:mb-10">
           <SectionHeading
             eyebrow="How It Works"
             title="From Your Requirement to the Perfect Food Experience."
@@ -113,144 +116,93 @@ export default function HowItWorks() {
           </div>
         </div>
 
-        {/* Desktop Horizontal 3D Journey */}
-        {isDesktop && !reducedMotion ? (
-          <div className="relative">
-            {/* Gold Progress Rail */}
-            <div className="relative h-[2px] w-full bg-[#C8A45D]/18 mb-10 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-[#C8A45D] via-[#E8D6AB] to-[#E87525] transition-all duration-500"
-                style={{
-                  width: `${((activeStep + 1) / WORKFLOW_STEPS.length) * 100}%`,
-                }}
-              />
-            </div>
-
-            <div className="overflow-hidden [perspective:1200px]">
-              <div
-                ref={trackRef}
-                className="flex gap-7 w-max pr-16 will-change-transform"
-              >
-                {WORKFLOW_STEPS.map((item, idx) => {
-                  const Icon = STEP_ICONS[idx];
-                  const isActive = idx === activeStep;
-                  const isPassed = idx < activeStep;
-                  return (
-                    <article
-                      key={item.step}
-                      onMouseEnter={() => setActiveStep(idx)}
-                      className={`group w-[390px] xl:w-[420px] shrink-0 rounded-2xl border p-6 transition-all duration-500 cursor-pointer ${
-                        isActive
-                          ? 'bg-gradient-to-br from-[#14201D] via-[#101211] to-[#1A160E] border-[#E8D6AB] shadow-[0_28px_65px_rgba(0,0,0,0.55)] -translate-y-1.5'
-                          : isPassed
-                          ? 'bg-[#101211]/85 border-[#C8A45D]/40 opacity-90 hover:border-[#C8A45D]'
-                          : 'bg-[#101211]/65 border-[#C8A45D]/20 opacity-80 hover:border-[#C8A45D]/65 hover:bg-[#141A18]'
-                      }`}
-                      style={{
-                        transform: isActive
-                          ? 'rotateY(0deg) scale(1.01)'
-                          : idx < activeStep
-                          ? 'rotateY(4deg) scale(0.98)'
-                          : 'rotateY(-4deg) scale(0.98)',
-                      }}
-                    >
-                      <div className="relative overflow-hidden rounded-xl aspect-video mb-6 border border-[#C8A45D]/25">
-                        <img
-                          src={BRAND_ASSETS.workflow[idx]}
-                          alt={`Step ${item.step}: ${item.title}`}
-                          loading="lazy"
-                          className={`w-full h-full object-cover transition-transform duration-700 ${
-                            isActive ? 'scale-105' : 'scale-100'
-                          }`}
-                        />
-                        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#101211]/60 via-transparent to-transparent" />
-                        <span
-                          className={`absolute top-3.5 left-3.5 w-9 h-9 rounded-full flex items-center justify-center text-xs font-semibold tracking-wider border transition-colors ${
-                            isActive
-                              ? 'bg-[#C8A45D] text-[#101211] border-[#E8D6AB]'
-                              : 'bg-[#101211]/85 text-[#E8D6AB] border-[#C8A45D]/45'
-                          }`}
-                        >
-                          {item.step}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-3 mb-3">
-                        <span
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-colors ${
-                            isActive
-                              ? 'bg-[#092B24] border-[#C8A45D] text-[#E8D6AB]'
-                              : 'bg-[#171A18] border-[#C8A45D]/25 text-[#C8A45D]'
-                          }`}
-                        >
-                          <Icon className="w-4 h-4" />
-                        </span>
-                        <h3 className="font-serif text-2xl tracking-[0.03em] text-[#E8D6AB]">
-                          STEP {item.step} — {item.title}
-                        </h3>
-                      </div>
-
-                      <p className="text-sm text-[#F6F1E8]/76 leading-relaxed">
-                        {item.description}
-                      </p>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
+        {/* Unified Pinned Horizontal 3D Journey (Desktop AND Mobile scroll-driven transition Step 01 -> 05) */}
+        <div className="relative">
+          {/* Gold Progress Rail */}
+          <div className="relative h-[2px] w-full bg-[#C8A45D]/18 mb-6 sm:mb-10 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-[#C8A45D] via-[#E8D6AB] to-[#E87525] transition-all duration-500"
+              style={{
+                width: `${((activeStep + 1) / WORKFLOW_STEPS.length) * 100}%`,
+              }}
+            />
           </div>
-        ) : (
-          /* Mobile / Tablet Vertical Timeline */
-          <div className="relative pl-8 sm:pl-10 space-y-8 before:content-[''] before:absolute before:left-3.5 sm:before:left-4 before:top-2 before:bottom-2 before:w-[1.5px] before:bg-gradient-to-b before:from-[#C8A45D] before:via-[#C8A45D]/50 before:to-transparent">
-            {WORKFLOW_STEPS.map((item, idx) => {
-              const Icon = STEP_ICONS[idx];
-              const isActive = idx === activeStep;
-              return (
-                <article
-                  key={item.step}
-                  onClick={() => setActiveStep(idx)}
-                  className={`relative rounded-2xl border p-5 sm:p-6 transition-all duration-300 ${
-                    isActive
-                      ? 'bg-[#101211] border-[#C8A45D]'
-                      : 'bg-[#101211]/70 border-[#C8A45D]/25'
-                  }`}
-                >
-                  <span
-                    className={`absolute -left-8 sm:-left-10 top-6 w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold border ${
-                      isActive
-                        ? 'bg-[#C8A45D] text-[#101211] border-[#E8D6AB]'
-                        : 'bg-[#171A18] text-[#E8D6AB] border-[#C8A45D]/45'
-                    }`}
-                  >
-                    {item.step}
-                  </span>
 
-                  <div className="grid sm:grid-cols-12 gap-5 items-center">
-                    <div className="sm:col-span-5 overflow-hidden rounded-xl aspect-video border border-[#C8A45D]/20">
+          <div className="overflow-hidden py-2 [perspective:1200px]">
+            <div
+              ref={trackRef}
+              className="flex gap-5 sm:gap-7 w-max pr-8 sm:pr-16 will-change-transform"
+            >
+              {WORKFLOW_STEPS.map((item, idx) => {
+                const Icon = STEP_ICONS[idx];
+                const isActive = idx === activeStep;
+                const isPassed = idx < activeStep;
+                return (
+                  <article
+                    key={item.step}
+                    onMouseEnter={() => setActiveStep(idx)}
+                    onClick={() => setActiveStep(idx)}
+                    className={`group w-[calc(100vw-2.75rem)] max-w-[350px] sm:w-[390px] sm:max-w-none xl:w-[420px] shrink-0 rounded-2xl border p-5 sm:p-6 transition-all duration-500 cursor-pointer ${
+                      isActive
+                        ? 'bg-gradient-to-br from-[#14201D] via-[#101211] to-[#1A160E] border-[#E8D6AB] shadow-[0_24px_60px_rgba(0,0,0,0.55)] -translate-y-1'
+                        : isPassed
+                        ? 'bg-[#101211]/85 border-[#C8A45D]/40 opacity-90 hover:border-[#C8A45D]'
+                        : 'bg-[#101211]/65 border-[#C8A45D]/20 opacity-80 hover:border-[#C8A45D]/65 hover:bg-[#141A18]'
+                    }`}
+                    style={{
+                      transform: isActive
+                        ? 'rotateY(0deg) scale(1.01)'
+                        : idx < activeStep
+                        ? 'rotateY(3deg) scale(0.98)'
+                        : 'rotateY(-3deg) scale(0.98)',
+                    }}
+                  >
+                    <div className="relative overflow-hidden rounded-xl aspect-video mb-4 sm:mb-6 border border-[#C8A45D]/25">
                       <img
                         src={BRAND_ASSETS.workflow[idx]}
                         alt={`Step ${item.step}: ${item.title}`}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
+                        loading="eager"
+                        decoding="async"
+                        className={`w-full h-full object-cover transition-transform duration-700 ${
+                          isActive ? 'scale-105' : 'scale-100'
+                        }`}
                       />
+                      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#101211]/60 via-transparent to-transparent" />
+                      <span
+                        className={`absolute top-3 left-3 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs font-semibold tracking-wider border transition-colors ${
+                          isActive
+                            ? 'bg-[#C8A45D] text-[#101211] border-[#E8D6AB]'
+                            : 'bg-[#101211]/85 text-[#E8D6AB] border-[#C8A45D]/45'
+                        }`}
+                      >
+                        {item.step}
+                      </span>
                     </div>
-                    <div className="sm:col-span-7">
-                      <div className="flex items-center gap-2.5 mb-2">
-                        <Icon className="w-4 h-4 text-[#C8A45D]" />
-                        <h3 className="font-serif text-2xl text-[#E8D6AB]">
-                          STEP {item.step} — {item.title}
-                        </h3>
-                      </div>
-                      <p className="text-sm text-[#F6F1E8]/78 leading-relaxed">
-                        {item.description}
-                      </p>
+
+                    <div className="flex items-center gap-3 mb-2.5 sm:mb-3">
+                      <span
+                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center border transition-colors shrink-0 ${
+                          isActive
+                            ? 'bg-[#092B24] border-[#C8A45D] text-[#E8D6AB]'
+                            : 'bg-[#171A18] border-[#C8A45D]/25 text-[#C8A45D]'
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <h3 className="font-serif text-xl sm:text-2xl tracking-[0.03em] text-[#E8D6AB]">
+                        STEP {item.step} — {item.title}
+                      </h3>
                     </div>
-                  </div>
-                </article>
-              );
-            })}
+
+                    <p className="text-xs sm:text-sm text-[#F6F1E8]/78 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

@@ -73,12 +73,19 @@ export default function Navbar({ onQuoteClick }) {
           }`}
           aria-hidden="true"
         />
-        <div className="max-w-[1380px] mx-auto h-full px-5 sm:px-8 lg:px-12 flex items-center justify-between">
-          {/* Brand Logo */}
+        <div className="max-w-[1380px] mx-auto h-full px-5 sm:px-8 lg:px-12 grid grid-cols-[44px_1fr_44px] lg:flex items-center lg:justify-between">
+          {/* Symmetric mobile spacer to center logo + wordmark cleanly */}
+          <div className="lg:hidden" aria-hidden="true" />
+
+          {/* Brand Logo: hidden on mobile at top over Hero, pops into center when scrolled */}
           <a
             href="#home"
             onClick={(e) => navigateTo(e, '#home')}
-            className="flex items-center gap-3 group shrink-0"
+            className={`flex items-center justify-center lg:justify-start gap-3 group shrink-0 justify-self-center lg:justify-self-auto transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              scrolled
+                ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
+                : 'opacity-0 scale-90 -translate-y-1.5 pointer-events-none lg:opacity-100 lg:scale-100 lg:translate-y-0 lg:pointer-events-auto'
+            }`}
             aria-label="Mealzo Foods & Beverages Home"
           >
             <img
@@ -88,7 +95,7 @@ export default function Navbar({ onQuoteClick }) {
                 scrolled ? 'w-10 h-10' : 'w-12 h-12'
               }`}
             />
-            <div className="flex flex-col leading-none">
+            <div className="flex flex-col leading-none text-left">
               <span className="font-serif text-xl sm:text-2xl tracking-[0.04em] text-[#E8D6AB] font-semibold">
                 Mealzo
               </span>

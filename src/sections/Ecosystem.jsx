@@ -12,13 +12,20 @@ export default function Ecosystem() {
   const wrapRef = useRef(null);
   const leftLineRef = useRef(null);
   const rightLineRef = useRef(null);
+  const mobileTopLineRef = useRef(null);
+  const mobileBottomLineRef = useRef(null);
   const [focusedSide, setFocusedSide] = useState('center');
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (reducedMotion) return undefined;
     const ctx = gsap.context(() => {
-      [leftLineRef.current, rightLineRef.current].forEach((path) => {
+      [
+        leftLineRef.current,
+        rightLineRef.current,
+        mobileTopLineRef.current,
+        mobileBottomLineRef.current,
+      ].forEach((path) => {
         if (!path) return;
         const len = path.getTotalLength();
         gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
@@ -73,7 +80,7 @@ export default function Ecosystem() {
         )}
       </svg>
 
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-6 items-center">
         {/* LEFT — CLIENTS */}
         <div
           onMouseEnter={() => setFocusedSide('clients')}
@@ -120,11 +127,29 @@ export default function Ecosystem() {
           </ul>
         </div>
 
+        {/* MOBILE VERTICAL GOLD CONNECTOR 1 (Clients -> Mealzo Core) */}
+        <div className="flex lg:hidden justify-center pointer-events-none" aria-hidden="true">
+          <svg className="w-8 h-14 overflow-visible" viewBox="0 0 32 56" fill="none">
+            <path
+              ref={mobileTopLineRef}
+              d="M 16 0 L 16 56"
+              stroke="#C8A45D"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            {!reducedMotion && (
+              <circle r="4.5" fill="#E87525">
+                <animateMotion dur="2.2s" repeatCount="indefinite" path="M 16 0 L 16 56" />
+              </circle>
+            )}
+          </svg>
+        </div>
+
         {/* CENTER — MEALZO 3D EMBLEM HUB */}
-        <div className="lg:col-span-4 flex flex-col items-center justify-center py-4">
+        <div className="lg:col-span-4 flex flex-col items-center justify-center lg:py-4">
           <div
             onMouseEnter={() => setFocusedSide('center')}
-            className="relative group w-60 h-60 sm:w-68 sm:h-68 rounded-full bg-[#101211] border border-[#C8A45D]/55 shadow-[0_30px_70px_rgba(9,43,36,0.28)] flex flex-col items-center justify-center p-6 text-center transition-transform duration-500 hover:scale-[1.03]"
+            className="relative group w-60 h-60 sm:w-68 sm:h-68 rounded-full bg-[#101211] border border-[#C8A45D]/55 shadow-[0_14px_38px_rgba(200,164,93,0.18)] flex flex-col items-center justify-center p-6 text-center transition-transform duration-500 hover:scale-[1.03]"
           >
             <div
               className="absolute -inset-3 rounded-full border border-dashed border-[#C8A45D]/35 pointer-events-none animate-[spin_28s_linear_infinite]"
@@ -143,6 +168,24 @@ export default function Ecosystem() {
               Matches, manages order flow &amp; coordinates fulfilment.
             </p>
           </div>
+        </div>
+
+        {/* MOBILE VERTICAL GOLD CONNECTOR 2 (Mealzo Core -> Partner Network) */}
+        <div className="flex lg:hidden justify-center pointer-events-none" aria-hidden="true">
+          <svg className="w-8 h-14 overflow-visible" viewBox="0 0 32 56" fill="none">
+            <path
+              ref={mobileBottomLineRef}
+              d="M 16 0 L 16 56"
+              stroke="#C8A45D"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            {!reducedMotion && (
+              <circle r="4.5" fill="#092B24">
+                <animateMotion dur="2.2s" repeatCount="indefinite" path="M 16 0 L 16 56" />
+              </circle>
+            )}
+          </svg>
         </div>
 
         {/* RIGHT — PARTNER NETWORK */}

@@ -79,7 +79,7 @@ export default function FoodExperience() {
         const diff = targetProgressRef.current - currentProgressRef.current;
         if (Math.abs(diff) > 0.0008) {
           settled = false;
-          currentProgressRef.current += diff * 0.16;
+          currentProgressRef.current += diff * 0.105;
           drawFrame(canvasRef.current, currentProgressRef.current);
         } else if (!settled) {
           settled = true;
@@ -96,7 +96,7 @@ export default function FoodExperience() {
       ScrollTrigger.create({
         trigger: section,
         start: 'top top',
-        end: isMobile ? '+=200%' : '+=280%',
+        end: isMobile ? '+=145%' : '+=185%',
         pin: true,
         scrub: true,
         anticipatePin: 1,

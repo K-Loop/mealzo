@@ -42,23 +42,29 @@ export default function Services({ onSelectService }) {
 
     const ctx = gsap.context(() => {
       const blocks = gsap.utils.toArray('.service-editorial-row');
-      blocks.forEach((row) => {
+      blocks.forEach((row, idx) => {
         const media = row.querySelector('.service-media-inner');
         const img = row.querySelector('.service-img');
         const copy = row.querySelectorAll('.service-stagger');
+        const fromLeft = idx % 2 === 0;
 
         if (media) {
           gsap.fromTo(
             media,
-            { clipPath: 'inset(10% 0% 10% 0%)', opacity: 0.3 },
             {
+              x: fromLeft ? -48 : 48,
+              clipPath: fromLeft ? 'inset(0% 18% 0% 0%)' : 'inset(0% 0% 0% 18%)',
+              opacity: 0,
+            },
+            {
+              x: 0,
               clipPath: 'inset(0% 0% 0% 0%)',
               opacity: 1,
-              duration: 1.05,
+              duration: 0.95,
               ease: 'power3.out',
               scrollTrigger: {
                 trigger: row,
-                start: 'top 78%',
+                start: 'top 80%',
                 once: true,
               },
             }
@@ -85,8 +91,9 @@ export default function Services({ onSelectService }) {
         if (copy.length) {
           gsap.fromTo(
             copy,
-            { y: 24, opacity: 0 },
+            { x: fromLeft ? 28 : -28, y: 14, opacity: 0 },
             {
+              x: 0,
               y: 0,
               opacity: 1,
               duration: 0.75,
@@ -94,7 +101,7 @@ export default function Services({ onSelectService }) {
               ease: 'power3.out',
               scrollTrigger: {
                 trigger: row,
-                start: 'top 76%',
+                start: 'top 78%',
                 once: true,
               },
             }
@@ -119,7 +126,7 @@ export default function Services({ onSelectService }) {
   };
 
   return (
-    <section id="services" ref={containerRef} className="bg-[#101211]">
+    <section id="services" ref={containerRef} className="bg-[#101211] overflow-x-clip">
       {/* Intro Header */}
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pt-24 pb-16 sm:pt-32 sm:pb-20">
         <SectionHeading
