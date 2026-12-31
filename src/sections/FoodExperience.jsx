@@ -37,16 +37,18 @@ export default function FoodExperience() {
     enabled: true,
   });
 
-  // Match canvas cleanly to crisp pixel ratio
+  // Match canvas cleanly to crisp pixel ratio + observe layout changes
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
+      const w = rect.width || window.innerWidth;
+      const h = rect.height || window.innerHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const nextW = Math.max(1, Math.floor(rect.width * dpr));
-      const nextH = Math.max(1, Math.floor(rect.height * dpr));
+      const nextW = Math.max(2, Math.floor(w * dpr));
+      const nextH = Math.max(2, Math.floor(h * dpr));
       if (canvas.width !== nextW || canvas.height !== nextH) {
         canvas.width = nextW;
         canvas.height = nextH;
@@ -55,8 +57,16 @@ export default function FoodExperience() {
     };
 
     resize();
+    let ro;
+    if (typeof ResizeObserver === 'function') {
+      ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+    }
     window.addEventListener('resize', resize);
-    return () => window.removeEventListener('resize', resize);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', resize);
+    };
   }, [drawFrame]);
 
   // Draw frame 1 immediately once decoded
@@ -149,29 +159,27 @@ export default function FoodExperience() {
       ref={sectionRef}
       className="relative h-[100svh] w-full overflow-hidden bg-[#101211] border-t border-[#C8A45D]/18"
     >
+      {/* Crisp static fallback frame underneath transparent pre-paint canvas */}
+      <img
+        src={fallbackFrame}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover brightness-[1.12] contrast-[1.06] pointer-events-none"
+      />
+
       {/* Full-HD Scrubbed Sequence Canvas */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full block brightness-[1.12] contrast-[1.06] saturate-[1.06] will-change-transform"
+        className="absolute inset-0 z-[1] w-full h-full block brightness-[1.12] contrast-[1.06] saturate-[1.06] will-change-transform"
         aria-label="Interactive culinary transformation showcase"
       />
 
-      {/* Instant fallback frame behind canvas while frame 1 hydrates */}
-      {!isReady && (
-        <img
-          src={fallbackFrame}
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover md:object-cover brightness-[1.12] contrast-[1.06]"
-        />
-      )}
-
       {/* Subtle top/bottom scrims leaving central culinary platter crisp & luminous */}
       <div
-        className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#101211]/65 via-transparent to-[#101211]/70"
+        className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-b from-[#101211]/65 via-transparent to-[#101211]/70"
         aria-hidden="true"
       />
       <div
-        className="hidden sm:block absolute inset-0 pointer-events-none bg-gradient-to-r from-[#101211]/35 via-transparent to-transparent"
+        className="hidden sm:block absolute inset-0 z-[2] pointer-events-none bg-gradient-to-r from-[#101211]/35 via-transparent to-transparent"
         aria-hidden="true"
       />
 

@@ -81,7 +81,7 @@ export function useScrollSequence({
   const drawFrame = useCallback(
     (canvas, progress) => {
       if (!canvas) return;
-      const ctx = canvas.getContext('2d', { alpha: false });
+      const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
       const clamped = Math.max(0, Math.min(1, progress));
@@ -103,11 +103,24 @@ export function useScrollSequence({
       const frameB = framesRef.current[idxB];
       if (!frameA) return;
 
+      // Self-heal canvas backing store dimensions so a 1x1 mount rect never stretches across mobile
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const cssW = canvas.clientWidth || window.innerWidth;
+      const cssH = canvas.clientHeight || window.innerHeight;
+      if (cssW > 8 && cssH > 8) {
+        const targetW = Math.floor(cssW * dpr);
+        const targetH = Math.floor(cssH * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+      }
+
       const cw = canvas.width;
       const ch = canvas.height;
       const iw = frameA.width || frameA.naturalWidth;
       const ih = frameA.height || frameA.naturalHeight;
-      if (!iw || !ih) return;
+      if (!iw || !ih || cw < 10 || ch < 10) return;
 
       // Cover on landscape; on portrait mobile, fit width cleanly with gentle vertical crop so dishes aren't over-zoomed/blurry
       const isPortrait = ch > cw * 1.05;

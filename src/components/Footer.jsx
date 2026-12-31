@@ -4,35 +4,6 @@ import { BRAND, NAV_LINKS } from '../data/mealzoContent';
 import { BRAND_ASSETS } from '../data/assets';
 import { useReducedMotion } from '../hooks/useMediaQuery';
 
-function InstagramIcon({ className }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
-
-function LinkedinIcon({ className }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
-
-function YoutubeIcon({ className }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
-      <path d="m10 15 5-3-5-3v6z" />
-    </svg>
-  );
-}
-
 export default function Footer({ onChooseJourney }) {
   const reducedMotion = useReducedMotion();
 
@@ -157,64 +128,6 @@ export default function Footer({ onChooseJourney }) {
                   </button>
                 </li>
               </ul>
-
-              <p className="text-[11px] font-semibold tracking-[0.24em] uppercase text-[#C8A45D] mt-7 mb-3">
-                Socials
-              </p>
-              <div className="flex items-center gap-3">
-                <a
-                  href={BRAND.instagramUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Mealzo on Instagram (/mealzo)"
-                  className="w-9 h-9 rounded-full border border-[#C8A45D]/40 bg-[#101211]/60 text-[#E8D6AB] flex items-center justify-center hover:border-[#E8D6AB] transition-colors"
-                >
-                  <InstagramIcon className="w-4 h-4" />
-                </a>
-
-                {BRAND.linkedInUrl ? (
-                  <a
-                    href={BRAND.linkedInUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Mealzo on LinkedIn"
-                    className="w-9 h-9 rounded-full border border-[#C8A45D]/40 bg-[#101211]/60 text-[#E8D6AB] flex items-center justify-center hover:border-[#E8D6AB] transition-colors"
-                  >
-                    <LinkedinIcon className="w-4 h-4" />
-                  </a>
-                ) : (
-                  <span
-                    title="LinkedIn URL configurable via VITE_LINKEDIN_URL"
-                    aria-label="LinkedIn (configurable)"
-                    className="w-9 h-9 rounded-full border border-[#C8A45D]/20 bg-[#101211]/35 text-[#E8D6AB]/40 flex items-center justify-center"
-                  >
-                    <LinkedinIcon className="w-4 h-4" />
-                  </span>
-                )}
-
-                {BRAND.youtubeUrl ? (
-                  <a
-                    href={BRAND.youtubeUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Mealzo on YouTube"
-                    className="w-9 h-9 rounded-full border border-[#C8A45D]/40 bg-[#101211]/60 text-[#E8D6AB] flex items-center justify-center hover:border-[#E8D6AB] transition-colors"
-                  >
-                    <YoutubeIcon className="w-4 h-4" />
-                  </a>
-                ) : (
-                  <span
-                    title="YouTube URL configurable via VITE_YOUTUBE_URL"
-                    aria-label="YouTube (configurable)"
-                    className="w-9 h-9 rounded-full border border-[#C8A45D]/20 bg-[#101211]/35 text-[#E8D6AB]/40 flex items-center justify-center"
-                  >
-                    <YoutubeIcon className="w-4 h-4" />
-                  </span>
-                )}
-              </div>
-              <p className="text-[11px] text-[#F6F1E8]/55 mt-2">
-                Instagram: {BRAND.instagramHandle}
-              </p>
             </div>
           </div>
 
